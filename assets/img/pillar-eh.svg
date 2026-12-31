@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Eh Regulated IT Pillar">
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#071117" stroke="#22d3ee" stroke-width="5"/>
+  <path d="M64 34l26 10v20c0 16.5-10.8 29.2-26 35-15.2-5.8-26-18.5-26-35V44l26-10z" fill="#10212d" stroke="#22d3ee" stroke-opacity="0.85" stroke-width="3.5"/>
+  <path d="M49 52h12v5h-6.5v5h5.5v4.5h-5.5v5.5H61v5H49V52zm17 0h5v10h7V52h5v25h-5V66.5h-7V77h-5V52z" fill="#eaf6fa"/>
+  <circle cx="94" cy="34" r="6" fill="#34d399"/>
+</svg>

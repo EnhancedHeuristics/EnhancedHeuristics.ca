@@ -35,8 +35,9 @@ jobs:
           set -euo pipefail
           STAGE="${RUNNER_TEMP}/eh-pages-dist"
           rm -rf "${STAGE}"
-          mkdir -p "${STAGE}/.well-known" "${STAGE}/assets"
-          cp -a index.html 404.html _headers robots.txt sitemap.xml llms.txt llms-full.txt "${STAGE}/"
+          mkdir -p "${STAGE}/.well-known" "${STAGE}/assets" "${STAGE}/brand"
+          cp -a index.html 404.html _headers robots.txt sitemap.xml llms.txt llms-full.txt site.webmanifest "${STAGE}/"
+          cp -a brand/index.html "${STAGE}/brand/"
           cp -a .well-known/security.txt .well-known/mta-sts.txt "${STAGE}/.well-known/"
           cp -a assets/css assets/img assets/fonts "${STAGE}/assets/"
 

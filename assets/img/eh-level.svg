@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Eh-level Toolkit">
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#071117" stroke="#22d3ee" stroke-width="5"/>
+  <rect x="34" y="68" width="15" height="24" rx="4" fill="#2d5670"/>
+  <rect x="56.5" y="53" width="15" height="39" rx="4" fill="#0f766e"/>
+  <rect x="79" y="38" width="15" height="54" rx="4" fill="#22d3ee"/>
+  <circle cx="94" cy="34" r="5.5" fill="#34d399"/>
+</svg>

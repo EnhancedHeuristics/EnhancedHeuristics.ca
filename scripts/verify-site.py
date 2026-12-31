@@ -16,8 +16,22 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_FILES = [
     "index.html",
     "404.html",
+    "brand/index.html",
+    "site.webmanifest",
     "assets/css/style.css",
     "assets/img/mark.svg",
+    "assets/img/mark-dark.svg",
+    "assets/img/mark-light.svg",
+    "assets/img/wordmark-dark.svg",
+    "assets/img/wordmark-light.svg",
+    "assets/img/pillar-eh.svg",
+    "assets/img/pillar-eyeeh.svg",
+    "assets/img/eh-core.svg",
+    "assets/img/eh-ops.svg",
+    "assets/img/eh-synology.svg",
+    "assets/img/eh-level.svg",
+    "assets/img/eh-unifi.svg",
+    "assets/img/og-card.png",
     "assets/img/favicon.svg",
     "assets/fonts/space-grotesk-latin-wght.woff2",
     "assets/fonts/OFL-SpaceGrotesk.txt",
@@ -112,7 +126,7 @@ def verify(root: Path = ROOT) -> list[str]:
             if PAOLUCCI_NEAR_ENG_RE.search(txt):
                 errors.append(f"{path.relative_to(root)}: protected title restriction violated")
 
-    for html_name in ("index.html", "404.html"):
+    for html_name in ("index.html", "404.html", "brand/index.html"):
         hp = root / html_name
         if hp.is_file():
             auditor = _HtmlAuditor(html_name, errors)

@@ -3,7 +3,8 @@
 > Per-corporation regulated IT automation (Eh) and independent Canadian digital infrastructure & open-data platforms (EyeEh). All Git repositories use 64-character SHA-256 object IDs (Git 2.41+).
 
 ## Organization & Contact
-- Website: https://enhancedheuristics.ca/
+- Website: https://enhancedheuristics.ca/ (`https://enhancedheuristics.com/` redirects `301` -> `.ca`)
+- Brand & Guides Hub: https://enhancedheuristics.ca/brand/
 - GitHub Organization: https://github.com/EnhancedHeuristics
 - Security Disclosures: mailto:security@enhancedheuristics.ca (https://enhancedheuristics.ca/.well-known/security.txt)
 
@@ -21,5 +22,6 @@
 
 ## Provenance & Operations
 - Git Object Format: 64-character SHA-256 (`Git 2.41+`) across all repositories and wikis.
-- Dedicated Operations Hub: `EnhancedHeuristics/Eh-Intel` (`ops.enhancedheuristics.ca`, private Zero-Trust ops & posture platform).
+- Dedicated Operations Hub: `EnhancedHeuristics/Eh-Ops` (`ops.enhancedheuristics.ca`, private Zero-Trust ops & posture platform; renamed from `Eh-Intel`).
+- Canonical Guides: [Branding Guide](https://github.com/EnhancedHeuristics/.github/blob/main/docs/BRANDING_GUIDE.md), [Development Guide](https://github.com/EnhancedHeuristics/.github/blob/main/docs/DEVELOPMENT_GUIDE.md), [Deployment Guide](https://github.com/EnhancedHeuristics/.github/blob/main/docs/DEPLOYMENT_GUIDE.md).
 - Non-Affiliation: Independent Canadian software and public-interest observability organization founded by Andrew D. Paolucci. Not affiliated with any government body or monitored vendor.

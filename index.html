@@ -14,9 +14,14 @@
   <meta property="og:url" content="https://enhancedheuristics.ca/">
   <meta property="og:title" content="Enhanced Heuristics — Eh &amp; EyeEh">
   <meta property="og:description" content="Per-corporation IT automation for regulated professional corporations (Eh) and independent Canadian digital infrastructure observability (EyeEh).">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://enhancedheuristics.ca/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://enhancedheuristics.ca/assets/img/og-card.png">
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
 
@@ -164,6 +169,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="#eh-suite">Eh Suite</a>
         <a href="#eyeeh-suite">EyeEh Suite</a>
+        <a href="/brand/">Brand &amp; Guides</a>
         <a href="#standards">Standards</a>
         <a class="nav-cta" href="https://github.com/EnhancedHeuristics">GitHub</a>
       </nav>
@@ -193,7 +199,10 @@
       <div class="grid">
         <article class="card">
           <div class="card-top">
-            <h3>Eh Core &amp; Appliance</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/eh-core.svg" alt="" width="32" height="32">
+              <h3>Eh Core &amp; Appliance</h3>
+            </div>
             <span class="badge badge-private">Private Alpha</span>
           </div>
           <p>Self-contained per-corporation Go Core API, P-384 mTLS Edge Daemon (<code>eh-edge</code>), Next.js 16 Operator Console, and 3-mode governance (<code>READ_ONLY_AUDIT</code>, <code>USER_ASSIST_GATED</code>, <code>AUTONOMOUS</code>) built first for Ontario Medical Professional Corporations (PHIPA / CPSO).</p>
@@ -206,7 +215,26 @@
 
         <article class="card">
           <div class="card-top">
-            <h3>Eh-synology</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/eh-ops.svg" alt="" width="32" height="32">
+              <h3>Eh-Ops</h3>
+            </div>
+            <span class="badge badge-private">Private Alpha</span>
+          </div>
+          <p>Dedicated Zero-Trust operations, telemetry, posture, SBOM/CVE drift, and agent coordination hub serving <code>ops.enhancedheuristics.ca</code> on Cloudflare Workers &amp; D1 (<code>eh-ops-db</code>).</p>
+          <ul class="chips" aria-label="Eh-Ops technologies">
+            <li>Cloudflare Workers</li>
+            <li>D1 SQLite</li>
+            <li>Zero Trust</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/eh-synology.svg" alt="" width="32" height="32">
+              <h3>Eh-synology</h3>
+            </div>
             <span class="badge">MIT &middot; Public</span>
           </div>
           <p>Zero-dependency Synology NAS (DSM 7.x) Python WebAPI toolkit, 2-tool MCP server (<code>eh-synology</code>), read-only <code>(api, method)</code> guard, BusyBox <code>ash</code> Task Scheduler scripts, hardening blueprints, and offline TLS mock server.</p>
@@ -223,7 +251,10 @@
 
         <article class="card">
           <div class="card-top">
-            <h3>Eh-level</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/eh-level.svg" alt="" width="32" height="32">
+              <h3>Eh-level</h3>
+            </div>
             <span class="badge">MIT &middot; Public</span>
           </div>
           <p>Level.io RMM PowerShell 5.1 &amp; 7+ endpoint script library, <code>LevelRmm</code> REST API v2 module, declarative monitor and automation blueprints, Tag-Gate custom field schemas, offline mock API server, and Antigravity plugin.</p>
@@ -240,7 +271,10 @@
 
         <article class="card">
           <div class="card-top">
-            <h3>Eh-unifi</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/eh-unifi.svg" alt="" width="32" height="32">
+              <h3>Eh-unifi</h3>
+            </div>
             <span class="badge">MIT &middot; Public</span>
           </div>
           <p>Ubiquiti UniFi Site Manager API, Cloud Connector proxy, local Integration APIs (Network, Protect, Access, InnerSpace, Talk, Connect, Mobility), RFC 6455 WSS &amp; HMAC verifiers, SSH/CLI diagnostics, container labs, and MCP server.</p>
@@ -333,6 +367,10 @@
   <footer class="site-footer container">
     <div class="footer-links">
       <a href="https://github.com/EnhancedHeuristics">GitHub Organization</a>
+      <a href="/brand/">Brand &amp; Guides</a>
+      <a href="https://github.com/EnhancedHeuristics/.github/blob/main/docs/BRANDING_GUIDE.md">Branding Guide</a>
+      <a href="https://github.com/EnhancedHeuristics/.github/blob/main/docs/DEVELOPMENT_GUIDE.md">Development Guide</a>
+      <a href="https://github.com/EnhancedHeuristics/.github/blob/main/docs/DEPLOYMENT_GUIDE.md">Deployment Guide</a>
       <a href="https://eyeeh.ca/">EyeEh</a>
       <a href="https://deep.eyeeh.ca/">EyeEh-deep</a>
       <a href="https://govdata.eyeeh.ca/">EyeEh-GovData</a>

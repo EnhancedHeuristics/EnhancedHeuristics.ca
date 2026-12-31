@@ -1,0 +1,17 @@
+{
+  "name": "Enhanced Heuristics",
+  "short_name": "EnhancedHeuristics",
+  "description": "Per-corporation regulated IT automation (Eh) and Canadian digital infrastructure observability (EyeEh).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071117",
+  "theme_color": "#071117",
+  "icons": [
+    {
+      "src": "/assets/img/mark-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

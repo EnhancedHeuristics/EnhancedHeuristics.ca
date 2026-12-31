@@ -3,12 +3,14 @@
 > Per-corporation regulated IT automation (Eh) and independent Canadian digital infrastructure & open-data platforms (EyeEh). All Git repositories use 64-character SHA-256 object IDs (Git 2.41+).
 
 ## Organization & Contact
-- Website: https://enhancedheuristics.ca/
+- Website: https://enhancedheuristics.ca/ (`https://enhancedheuristics.com/` redirects `301` -> `.ca`)
+- Brand & Guides Hub: https://enhancedheuristics.ca/brand/
 - GitHub Organization: https://github.com/EnhancedHeuristics
 - Security Disclosures: mailto:security@enhancedheuristics.ca (https://enhancedheuristics.ca/.well-known/security.txt)
 
 ## Eh Suite (Regulated Professional Corporation IT)
 - Eh (Private, Apache-2.0, Alpha): Self-contained per-corporation "IT in a Box" Go Core API, Edge Daemon, and Next.js 16 Operator Console with 3 operating modes and zero-PHI boundaries.
+- Eh-Ops (Private, Apache-2.0, Alpha): Dedicated Zero-Trust operations, posture, and agent coordination hub (`ops.enhancedheuristics.ca`, renamed from `Eh-Intel`).
 - [Eh-synology](https://github.com/EnhancedHeuristics/Eh-synology): Zero-dependency Synology NAS (DSM 7.x) Python WebAPI toolkit, 2-tool MCP server (`eh-synology`), BusyBox `ash` scripts, blueprints, and offline TLS mock server (MIT).
 - [Eh-level](https://github.com/EnhancedHeuristics/Eh-level): Level.io RMM PowerShell 5.1/7+ endpoint scripts, `LevelRmm` REST API v2 module, declarative blueprints, offline mock API server, and Antigravity plugin (MIT).
 - [Eh-unifi](https://github.com/EnhancedHeuristics/Eh-unifi): Ubiquiti UniFi Site Manager API, Cloud Connector proxy, local Integration APIs, SSH/CLI diagnostics, container labs, and MCP server (MIT).

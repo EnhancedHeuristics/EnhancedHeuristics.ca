@@ -1,0 +1,20 @@
+# Enhanced Heuristics
+
+> Per-corporation regulated IT automation (Eh) and independent Canadian digital infrastructure & open-data platforms (EyeEh). All Git repositories use 64-character SHA-256 object IDs (Git 2.41+).
+
+## Organization & Contact
+- Website: https://enhancedheuristics.ca/
+- GitHub Organization: https://github.com/EnhancedHeuristics
+- Security Disclosures: mailto:security@enhancedheuristics.ca (https://enhancedheuristics.ca/.well-known/security.txt)
+
+## Eh Suite (Regulated Professional Corporation IT)
+- Eh (Private, Apache-2.0, Alpha): Self-contained per-corporation "IT in a Box" Go Core API, Edge Daemon, and Next.js 16 Operator Console with 3 operating modes and zero-PHI boundaries.
+- [Eh-synology](https://github.com/EnhancedHeuristics/Eh-synology): Zero-dependency Synology NAS (DSM 7.x) Python WebAPI toolkit, 2-tool MCP server (`eh-synology`), BusyBox `ash` scripts, blueprints, and offline TLS mock server (MIT).
+- [Eh-level](https://github.com/EnhancedHeuristics/Eh-level): Level.io RMM PowerShell 5.1/7+ endpoint scripts, `LevelRmm` REST API v2 module, declarative blueprints, offline mock API server, and Antigravity plugin (MIT).
+- [Eh-unifi](https://github.com/EnhancedHeuristics/Eh-unifi): Ubiquiti UniFi Site Manager API, Cloud Connector proxy, local Integration APIs, SSH/CLI diagnostics, container labs, and MCP server (MIT).
+
+## EyeEh Suite (Canadian Observability & Open Data)
+- [EyeEh](https://eyeeh.ca/) ([GitHub](https://github.com/EnhancedHeuristics/EyeEh), [Wiki](https://github.com/EnhancedHeuristics/EyeEh/wiki), [llms.txt](https://eyeeh.ca/llms.txt)): Public zero-sign-in Canadian business service status, 10 sector editions, 40 Canadian ISP ASNs, regulated-industry playbooks, physical digital infrastructure Atlas, entity/legal intelligence, and breach/advisory feeds (Apache-2.0).
+- [EyeEh-Android](https://github.com/EnhancedHeuristics/EyeEh-Android): Independent Android companion app (`ca.eyeeh.app`) with on-device DNS/DoH/TCP/HTTPS Probe Lab and zero tracking SDKs (Apache-2.0).
+- [EyeEh-deep](https://deep.eyeeh.ca/) ([GitHub](https://github.com/EnhancedHeuristics/EyeEh-deep)): Multi-dimensional public repository for Canadian open content across 27 collections and 14/14 jurisdictions (Apache-2.0).
+- [EyeEh-GovData](https://govdata.eyeeh.ca/) ([GitHub](https://github.com/EnhancedHeuristics/EyeEh-GovData)): Open Canadian government data explorer and SHA-256-verified mirror (Apache-2.0).

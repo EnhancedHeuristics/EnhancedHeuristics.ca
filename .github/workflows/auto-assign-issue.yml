@@ -1,0 +1,14 @@
+name: Auto-Assign Issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    uses: EnhancedHeuristics/.github/.github/workflows/auto-assign-issue.yml@c895c51ea2941dff13c62509a358bf843dc58478ff8e23b6c21f9c13fb208021 # main
+    with:
+      assignees: adpaolucci

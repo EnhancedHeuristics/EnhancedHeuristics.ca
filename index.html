@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhanced Heuristics — Regulated IT Automation (Eh) &amp; Canadian Observability (EyeEh)</title>
+  <meta name="description" content="Enhanced Heuristics builds per-corporation regulated IT automation (Eh, Eh-synology, Eh-level, Eh-unifi) and zero-cost Canadian digital infrastructure observability and open-data tools (EyeEh, EyeEh-Android, EyeEh-deep, EyeEh-GovData).">
+  <link rel="canonical" href="https://enhancedheuristics.ca/">
+  <meta name="theme-color" content="#071117">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Enhanced Heuristics">
+  <meta property="og:url" content="https://enhancedheuristics.ca/">
+  <meta property="og:title" content="Enhanced Heuristics — Eh &amp; EyeEh">
+  <meta property="og:description" content="Per-corporation IT automation for regulated professional corporations (Eh) and independent Canadian digital infrastructure observability (EyeEh).">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://enhancedheuristics.ca/#org",
+        "name": "Enhanced Heuristics",
+        "url": "https://enhancedheuristics.ca/",
+        "description": "Canadian organization building per-corporation IT automation for regulated professional corporations (Eh and open-source infrastructure toolkits) alongside zero-cost Canadian public service observability and open-data platforms (EyeEh).",
+        "email": "security@enhancedheuristics.ca",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://andrew.paolucci.ca/#person",
+          "name": "Andrew D. Paolucci",
+          "url": "https://andrew.paolucci.ca/"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "security",
+          "email": "security@enhancedheuristics.ca",
+          "url": "https://enhancedheuristics.ca/.well-known/security.txt"
+        },
+        "sameAs": [
+          "https://github.com/EnhancedHeuristics",
+          "https://eyeeh.ca/",
+          "https://deep.eyeeh.ca/",
+          "https://govdata.eyeeh.ca/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://enhancedheuristics.ca/#website",
+        "url": "https://enhancedheuristics.ca/",
+        "name": "Enhanced Heuristics",
+        "publisher": { "@id": "https://enhancedheuristics.ca/#org" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://enhancedheuristics.ca/#projects",
+        "name": "Enhanced Heuristics Open-Source &amp; Public Platforms",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Eh-synology",
+              "url": "https://github.com/EnhancedHeuristics/Eh-synology",
+              "codeRepository": "https://github.com/EnhancedHeuristics/Eh-synology",
+              "license": "https://opensource.org/licenses/MIT",
+              "programmingLanguage": ["Python", "Shell"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Eh-level",
+              "url": "https://github.com/EnhancedHeuristics/Eh-level",
+              "codeRepository": "https://github.com/EnhancedHeuristics/Eh-level",
+              "license": "https://opensource.org/licenses/MIT",
+              "programmingLanguage": ["PowerShell", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Eh-unifi",
+              "url": "https://github.com/EnhancedHeuristics/Eh-unifi",
+              "codeRepository": "https://github.com/EnhancedHeuristics/Eh-unifi",
+              "license": "https://opensource.org/licenses/MIT",
+              "programmingLanguage": ["Python", "Shell"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh",
+              "url": "https://eyeeh.ca/",
+              "codeRepository": "https://github.com/EnhancedHeuristics/EyeEh",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": ["TypeScript", "JavaScript", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh-Android",
+              "url": "https://github.com/EnhancedHeuristics/EyeEh-Android",
+              "codeRepository": "https://github.com/EnhancedHeuristics/EyeEh-Android",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": "Kotlin"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh-deep",
+              "url": "https://deep.eyeeh.ca/",
+              "codeRepository": "https://github.com/EnhancedHeuristics/EyeEh-deep",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": ["Python", "JavaScript"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh-GovData",
+              "url": "https://govdata.eyeeh.ca/",
+              "codeRepository": "https://github.com/EnhancedHeuristics/EyeEh-GovData",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": ["Python", "JavaScript"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Enhanced Heuristics home">
+        <img src="/assets/img/mark.svg" alt="" width="30" height="30">
+        <span>Enhanced <em>Heuristics</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#eh-suite">Eh Suite</a>
+        <a href="#eyeeh-suite">EyeEh Suite</a>
+        <a href="#standards">Standards</a>
+        <a class="nav-cta" href="https://github.com/EnhancedHeuristics">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <p class="eyebrow">Enhanced Heuristics &middot; Canada</p>
+      <h1>Deterministic automation &amp; open Canadian observability.</h1>
+      <p class="lead">Home of <strong>Eh</strong> &mdash; per-corporation &ldquo;IT in a Box&rdquo; automation and infrastructure toolkits for regulated clinics and professional corporations &mdash; and <strong>EyeEh</strong>, a zero-cost, pure-static Canadian service status, digital infrastructure, and open-data platform.</p>
+      <div class="alpha-banner" role="note">
+        <strong>Active Alpha Development:</strong> Software and public services under <code>EnhancedHeuristics</code> are in active development with Beta milestones targeted for Q1 2027. Public EyeEh platforms are live at <a href="https://eyeeh.ca/">eyeeh.ca</a>, <a href="https://deep.eyeeh.ca/">deep.eyeeh.ca</a>, and <a href="https://govdata.eyeeh.ca/">govdata.eyeeh.ca</a>.
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/EnhancedHeuristics">Browse GitHub Org</a>
+        <a class="btn btn-secondary" href="https://eyeeh.ca/">Open EyeEh Live</a>
+        <a class="btn btn-secondary" href="/llms.txt">Read llms.txt</a>
+      </div>
+    </section>
+
+    <section id="eh-suite" class="section container">
+      <div class="section-head">
+        <h2>Eh &mdash; Regulated Professional Corporation IT Suite</h2>
+        <p>Per-corporation &ldquo;IT in a Box&rdquo; governance with zero central shared cloud control plane, strict zero-PHI boundaries, and open-source adapter toolkits.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Eh Core &amp; Appliance</h3>
+            <span class="badge badge-private">Private Alpha</span>
+          </div>
+          <p>Self-contained per-corporation Go Core API, P-384 mTLS Edge Daemon (<code>eh-edge</code>), Next.js 16 Operator Console, and 3-mode governance (<code>READ_ONLY_AUDIT</code>, <code>USER_ASSIST_GATED</code>, <code>AUTONOMOUS</code>) built first for Ontario Medical Professional Corporations (PHIPA / CPSO).</p>
+          <ul class="chips" aria-label="Eh Core technologies">
+            <li>Go 1.26</li>
+            <li>PostgreSQL 16 + WORM</li>
+            <li>Apache-2.0</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Eh-synology</h3>
+            <span class="badge">MIT &middot; Public</span>
+          </div>
+          <p>Zero-dependency Synology NAS (DSM 7.x) Python WebAPI toolkit, 2-tool MCP server (<code>eh-synology</code>), read-only <code>(api, method)</code> guard, BusyBox <code>ash</code> Task Scheduler scripts, hardening blueprints, and offline TLS mock server.</p>
+          <ul class="chips" aria-label="Eh-synology tags">
+            <li>Python 3.11+</li>
+            <li>BusyBox ash</li>
+            <li>MCP Server</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/EnhancedHeuristics/Eh-synology">Source</a>
+            <a href="https://github.com/EnhancedHeuristics/Eh-synology/wiki">Wiki</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Eh-level</h3>
+            <span class="badge">MIT &middot; Public</span>
+          </div>
+          <p>Level.io RMM PowerShell 5.1 &amp; 7+ endpoint script library, <code>LevelRmm</code> REST API v2 module, declarative monitor and automation blueprints, Tag-Gate custom field schemas, offline mock API server, and Antigravity plugin.</p>
+          <ul class="chips" aria-label="Eh-level tags">
+            <li>PowerShell 5.1 / 7+</li>
+            <li>OpenAPI 3.1</li>
+            <li>Blueprints</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/EnhancedHeuristics/Eh-level">Source</a>
+            <a href="https://github.com/EnhancedHeuristics/Eh-level/wiki">Wiki</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Eh-unifi</h3>
+            <span class="badge">MIT &middot; Public</span>
+          </div>
+          <p>Ubiquiti UniFi Site Manager API, Cloud Connector proxy, local Integration APIs (Network, Protect, Access, InnerSpace, Talk, Connect, Mobility), RFC 6455 WSS &amp; HMAC verifiers, SSH/CLI diagnostics, container labs, and MCP server.</p>
+          <ul class="chips" aria-label="Eh-unifi tags">
+            <li>Python 3.11+</li>
+            <li>UniFi APIs</li>
+            <li>Container Labs</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/EnhancedHeuristics/Eh-unifi">Source</a>
+            <a href="https://github.com/EnhancedHeuristics/Eh-unifi/wiki">Wiki</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="eyeeh-suite" class="section container">
+      <div class="section-head">
+        <h2>EyeEh &mdash; Canadian Digital Infrastructure &amp; Open-Data Suite</h2>
+        <p>Independent, zero-sign-in, pure-static public status, digital infrastructure, open content, and government open-data platforms built for Canada.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>EyeEh Status</h3>
+            <span class="badge">Live &middot; Apache-2.0</span>
+          </div>
+          <p>Monitors 33 essential Canadian business services, 10 industry sector editions, all 13 provinces &amp; territories, 40 Canadian ISP ASNs, <code>.ca</code> DNSSEC posture, 7 regulated-industry playbooks, physical infrastructure Atlas, entity/legal intelligence, and 14 breach/advisory feeds.</p>
+          <div class="card-links">
+            <a href="https://eyeeh.ca/">eyeeh.ca</a>
+            <a href="https://github.com/EnhancedHeuristics/EyeEh">Source</a>
+            <a href="https://github.com/EnhancedHeuristics/EyeEh/wiki">Wiki</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>EyeEh-Android</h3>
+            <span class="badge">RC &middot; Apache-2.0</span>
+          </div>
+          <p>Independent Android companion app (<code>ca.eyeeh.app</code>) with offline Room cache, bilingual EN/FR Material 3 UI, optional WorkManager outage alerts, and a native on-device System DNS, DoH DNSSEC, TCP RTT, and HTTPS/TLS Probe Lab &mdash; zero trackers or ad SDKs.</p>
+          <div class="card-links">
+            <a href="https://github.com/EnhancedHeuristics/EyeEh-Android">Source</a>
+            <a href="https://github.com/EnhancedHeuristics/EyeEh-Android/wiki">Wiki</a>
+            <a href="https://eyeeh.ca/privacy/">Privacy Policy</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>EyeEh-deep</h3>
+            <span class="badge">Live &middot; Apache-2.0</span>
+          </div>
+          <p>Pure-static, multi-dimensional public repository for Canadian open content across 27 curated collections and 14/14 Canadian jurisdictions, with schema-validated YAML entries and static JSON/Atom APIs.</p>
+          <div class="card-links">
+            <a href="https://deep.eyeeh.ca/">deep.eyeeh.ca</a>
+            <a href="https://github.com/EnhancedHeuristics/EyeEh-deep">Source</a>
+            <a href="https://github.com/EnhancedHeuristics/EyeEh-deep/wiki">Wiki</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>EyeEh-GovData</h3>
+            <span class="badge">Live &middot; Apache-2.0</span>
+          </div>
+          <p>Pure-static explorer and SHA-256-verified mirror of official Canadian federal, provincial, territorial, and municipal open government data across 6 canonical domains, 30 portals, and 71 mirrored datasets.</p>
+          <div class="card-links">
+            <a href="https://govdata.eyeeh.ca/">govdata.eyeeh.ca</a>
+            <a href="https://github.com/EnhancedHeuristics/EyeEh-GovData">Source</a>
+            <a href="https://github.com/EnhancedHeuristics/EyeEh-GovData/wiki">Wiki</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="standards" class="section container">
+      <div class="section-head">
+        <h2>Provenance, Privacy &amp; Operational Standards</h2>
+      </div>
+      <ul class="principles">
+        <li><strong>SHA-256 Git Everywhere</strong>Every repository under <code>EnhancedHeuristics</code> uses 64-character SHA-256 Git object IDs (<code>Git 2.41+</code>) and full-SHA pinned CI actions.</li>
+        <li><strong>Zero-Worker Pure-Static Web</strong>Public web frontends serve pure-static HTML/CSS/JS with strict self-only CSP, zero inline scripts, zero tracking cookies, and TLS 1.3 + HSTS preload.</li>
+        <li><strong>Fail-Closed Zero-PHI Boundary</strong>Regulated IT automation runs strictly inside each corporation&rsquo;s own boundary with append-only audit chains and zero patient/client data egress.</li>
+        <li><strong>Coordinated Security Disclosure</strong>Report vulnerabilities privately via GitHub Private Vulnerability Reporting or <a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-links">
+      <a href="https://github.com/EnhancedHeuristics">GitHub Organization</a>
+      <a href="https://eyeeh.ca/">EyeEh</a>
+      <a href="https://deep.eyeeh.ca/">EyeEh-deep</a>
+      <a href="https://govdata.eyeeh.ca/">EyeEh-GovData</a>
+      <a href="/.well-known/security.txt">security.txt</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+      <a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a>
+    </div>
+    <p>Independent Canadian software and public-interest observability organization founded by Andrew D. Paolucci. Not affiliated with any government body or monitored vendor. &copy; 2026 Andrew D. Paolucci / EnhancedHeuristics.ca.</p>
+  </footer>
+</body>
+</html>

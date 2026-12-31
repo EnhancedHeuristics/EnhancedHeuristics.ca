@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,25 +56,52 @@ PAOLUCCI_NEAR_ENG_RE = re.compile(
 EXPIRES_RE = re.compile(r"^Expires:\s*(.+)$", re.MULTILINE)
 
 
+def _asset_sha8(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
 class _HtmlAuditor(HTMLParser):
-    def __init__(self, html_name: str, errors: list[str]) -> None:
+    def __init__(self, html_name: str, root: Path, errors: list[str]) -> None:
         super().__init__(convert_charrefs=False)
         self._html_name = html_name
+        self._root = root
         self._errors = errors
         self._in_script = False
         self._is_json_ld = False
         self._buf: list[str] = []
+        self.stylesheets: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag_l = tag.lower()
+        attr_map = {k.lower(): v for k, v in attrs}
         for k, v in attrs:
             kl = k.lower()
             if kl == "style":
                 self._errors.append(f"{self._html_name}: inline style attribute on <{tag_l}> forbidden")
             elif kl.startswith("on") and len(kl) > 2:
                 self._errors.append(f"{self._html_name}: inline event handler {kl} forbidden")
-            if kl in ("href", "src") and v and v.strip().lower().startswith(("javascript:", "data:", "vbscript:")):
-                self._errors.append(f"{self._html_name}: unsafe URI {v!r}")
+            if kl in ("href", "src") and v:
+                v_stripped = v.strip()
+                if v_stripped.lower().startswith(("javascript:", "data:", "vbscript:")):
+                    self._errors.append(f"{self._html_name}: unsafe URI {v!r}")
+                elif v_stripped.startswith("/assets/") and "?" in v_stripped:
+                    parts = urlsplit(v_stripped)
+                    v_tags = parse_qs(parts.query).get("v")
+                    if v_tags:
+                        asset_path = self._root / parts.path.lstrip("/")
+                        if not asset_path.is_file():
+                            self._errors.append(f"{self._html_name}: versioned asset missing on disk: {parts.path}")
+                        else:
+                            expected = _asset_sha8(asset_path)
+                            if v_tags[0] != expected:
+                                self._errors.append(
+                                    f"{self._html_name}: stale cache-busting tag on {v_stripped} "
+                                    f"(expected ?v={expected})"
+                                )
+        if tag_l == "link":
+            rel_tokens = (attr_map.get("rel") or "").lower().split()
+            if "stylesheet" in rel_tokens and attr_map.get("href"):
+                self.stylesheets.append(attr_map["href"].strip())
         if tag_l == "script":
             self._in_script = True
             self._buf = []
@@ -126,12 +155,18 @@ def verify(root: Path = ROOT) -> list[str]:
             if PAOLUCCI_NEAR_ENG_RE.search(txt):
                 errors.append(f"{path.relative_to(root)}: protected title restriction violated")
 
+    css_path = root / "assets" / "css" / "style.css"
+    expected_css_href = f"/assets/css/style.css?v={_asset_sha8(css_path)}" if css_path.is_file() else None
     for html_name in ("index.html", "404.html", "brand/index.html"):
         hp = root / html_name
         if hp.is_file():
-            auditor = _HtmlAuditor(html_name, errors)
+            auditor = _HtmlAuditor(html_name, root, errors)
             auditor.feed(hp.read_text(encoding="utf-8"))
             auditor.close()
+            if expected_css_href and expected_css_href not in auditor.stylesheets:
+                errors.append(
+                    f"{html_name}: stylesheet link must match {expected_css_href} (found {auditor.stylesheets!r})"
+                )
 
     sec_path = root / ".well-known" / "security.txt"
     if sec_path.is_file():

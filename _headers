@@ -16,7 +16,7 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 /assets/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /robots.txt
   Cache-Control: public, max-age=86400

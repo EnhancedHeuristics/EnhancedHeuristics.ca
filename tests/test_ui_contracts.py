@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import functools
+import hashlib
 from html.parser import HTMLParser
 import http.server
 import json
@@ -29,6 +30,7 @@ class _DomInspector(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.meta_color_scheme: list[str] = []
         self.font_preloads: list[dict[str, str | None]] = []
+        self.stylesheets: list[dict[str, str | None]] = []
         self.skip_links: list[dict[str, str | None]] = []
         self.mains: list[dict[str, str | None]] = []
         self.menu_buttons: list[dict[str, str | None]] = []
@@ -47,9 +49,12 @@ class _DomInspector(HTMLParser):
         if tag_l == "meta" and (attr_map.get("name") or "").lower() == "color-scheme":
             self.meta_color_scheme.append((attr_map.get("content") or "").strip().lower())
 
-        if tag_l == "link" and "preload" in (attr_map.get("rel") or "").lower().split():
-            if attr_map.get("as") == "font":
+        if tag_l == "link":
+            rel_tokens = (attr_map.get("rel") or "").lower().split()
+            if "preload" in rel_tokens and attr_map.get("as") == "font":
                 self.font_preloads.append(attr_map)
+            if "stylesheet" in rel_tokens:
+                self.stylesheets.append(attr_map)
 
         if tag_l == "a":
             if "skip-link" in classes:
@@ -222,6 +227,15 @@ class HtmlNavigationAndA11yContractsTest(unittest.TestCase):
 
         not_found_dom = _parse_html("404.html")
         self.assertEqual(not_found_dom.aria_current_links, [])
+
+    def test_stylesheet_links_carry_matching_sha256_version(self) -> None:
+        css_sha8 = hashlib.sha256((ROOT / "assets" / "css" / "style.css").read_bytes()).hexdigest()[:8]
+        expected_href = f"/assets/css/style.css?v={css_sha8}"
+        for page in HTML_PAGES:
+            with self.subTest(page=page):
+                dom = _parse_html(page)
+                hrefs = [lnk.get("href") for lnk in dom.stylesheets]
+                self.assertIn(expected_href, hrefs, f"{page}: expected versioned stylesheet {expected_href}, got {hrefs}")
 
 
 class CssContractsTest(unittest.TestCase):

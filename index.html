@@ -167,16 +167,33 @@
         <span>Enhanced <em>Heuristics</em></span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#eh-suite">Eh Suite</a>
-        <a href="#eyeeh-suite">EyeEh Suite</a>
-        <a href="/brand/">Brand &amp; Guides</a>
-        <a href="#standards">Standards</a>
-        <a class="nav-cta" href="https://github.com/EnhancedHeuristics">GitHub</a>
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="#eh-suite">Eh Suite</a></li>
+          <li><a href="#eyeeh-suite">EyeEh Suite</a></li>
+          <li><a href="/brand/">Brand &amp; Guides</a></li>
+          <li><a href="#standards">Standards</a></li>
+          <li><a class="nav-cta" href="https://github.com/EnhancedHeuristics">GitHub</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero container">
       <p class="eyebrow">Enhanced Heuristics &middot; Canada</p>
       <h1>Deterministic automation &amp; open Canadian observability.</h1>
@@ -299,10 +316,18 @@
       <div class="grid">
         <article class="card">
           <div class="card-top">
-            <h3>EyeEh Status</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/pillar-eyeeh.svg" alt="" width="32" height="32">
+              <h3>EyeEh Status</h3>
+            </div>
             <span class="badge">Live &middot; Apache-2.0</span>
           </div>
           <p>Monitors 33 essential Canadian business services, 10 industry sector editions, all 13 provinces &amp; territories, 40 Canadian ISP ASNs, <code>.ca</code> DNSSEC posture, 7 regulated-industry playbooks, physical infrastructure Atlas, entity/legal intelligence, and 14 breach/advisory feeds.</p>
+          <ul class="chips" aria-label="EyeEh Status metadata">
+            <li>TypeScript / Python</li>
+            <li>33 Services &middot; 40 ASNs</li>
+            <li>Apache-2.0</li>
+          </ul>
           <div class="card-links">
             <a href="https://eyeeh.ca/">eyeeh.ca</a>
             <a href="https://github.com/EnhancedHeuristics/EyeEh">Source</a>
@@ -312,10 +337,18 @@
 
         <article class="card">
           <div class="card-top">
-            <h3>EyeEh-Android</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/pillar-eyeeh.svg" alt="" width="32" height="32">
+              <h3>EyeEh-Android</h3>
+            </div>
             <span class="badge">RC &middot; Apache-2.0</span>
           </div>
           <p>Independent Android companion app (<code>ca.eyeeh.app</code>) with offline Room cache, bilingual EN/FR Material 3 UI, optional WorkManager outage alerts, and a native on-device System DNS, DoH DNSSEC, TCP RTT, and HTTPS/TLS Probe Lab &mdash; zero trackers or ad SDKs.</p>
+          <ul class="chips" aria-label="EyeEh-Android metadata">
+            <li>Kotlin</li>
+            <li>Material 3 &middot; EN/FR</li>
+            <li>Apache-2.0</li>
+          </ul>
           <div class="card-links">
             <a href="https://github.com/EnhancedHeuristics/EyeEh-Android">Source</a>
             <a href="https://github.com/EnhancedHeuristics/EyeEh-Android/wiki">Wiki</a>
@@ -325,10 +358,18 @@
 
         <article class="card">
           <div class="card-top">
-            <h3>EyeEh-deep</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/pillar-eyeeh.svg" alt="" width="32" height="32">
+              <h3>EyeEh-deep</h3>
+            </div>
             <span class="badge">Live &middot; Apache-2.0</span>
           </div>
           <p>Pure-static, multi-dimensional public repository for Canadian open content across 27 curated collections and 14/14 Canadian jurisdictions, with schema-validated YAML entries and static JSON/Atom APIs.</p>
+          <ul class="chips" aria-label="EyeEh-deep metadata">
+            <li>Python / JS</li>
+            <li>27 Collections &middot; 14/14</li>
+            <li>Apache-2.0</li>
+          </ul>
           <div class="card-links">
             <a href="https://deep.eyeeh.ca/">deep.eyeeh.ca</a>
             <a href="https://github.com/EnhancedHeuristics/EyeEh-deep">Source</a>
@@ -338,10 +379,18 @@
 
         <article class="card">
           <div class="card-top">
-            <h3>EyeEh-GovData</h3>
+            <div class="card-title-group">
+              <img class="card-icon" src="/assets/img/pillar-eyeeh.svg" alt="" width="32" height="32">
+              <h3>EyeEh-GovData</h3>
+            </div>
             <span class="badge">Live &middot; Apache-2.0</span>
           </div>
           <p>Pure-static explorer and SHA-256-verified mirror of official Canadian federal, provincial, territorial, and municipal open government data across 6 canonical domains, 30 portals, and 71 mirrored datasets.</p>
+          <ul class="chips" aria-label="EyeEh-GovData metadata">
+            <li>Python / JS</li>
+            <li>30 Portals &middot; 71 Datasets</li>
+            <li>Apache-2.0</li>
+          </ul>
           <div class="card-links">
             <a href="https://govdata.eyeeh.ca/">govdata.eyeeh.ca</a>
             <a href="https://github.com/EnhancedHeuristics/EyeEh-GovData">Source</a>
@@ -366,6 +415,7 @@
 
   <footer class="site-footer container">
     <div class="footer-links">
+      <a href="/">Home</a>
       <a href="https://github.com/EnhancedHeuristics">GitHub Organization</a>
       <a href="/brand/">Brand &amp; Guides</a>
       <a href="https://github.com/EnhancedHeuristics/.github/blob/main/docs/BRANDING_GUIDE.md">Branding Guide</a>

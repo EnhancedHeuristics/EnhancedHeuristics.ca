@@ -32,15 +32,33 @@
         <span>Enhanced <em>Heuristics</em></span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#eh-suite">Eh Suite</a>
-        <a href="/#eyeeh-suite">EyeEh Suite</a>
-        <a href="/brand/">Brand &amp; Guides</a>
-        <a class="nav-cta" href="https://github.com/EnhancedHeuristics">GitHub</a>
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#eh-suite">Eh Suite</a></li>
+          <li><a href="/#eyeeh-suite">EyeEh Suite</a></li>
+          <li><a href="/brand/" aria-current="page">Brand &amp; Guides</a></li>
+          <li><a href="/#standards">Standards</a></li>
+          <li><a class="nav-cta" href="https://github.com/EnhancedHeuristics">GitHub</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero container">
       <p class="eyebrow">Visual Identity &amp; Handbooks</p>
       <h1>Brand system &amp; operational guides.</h1>
@@ -174,8 +192,16 @@
     <div class="footer-links">
       <a href="/">Home</a>
       <a href="https://github.com/EnhancedHeuristics">GitHub Organization</a>
+      <a href="/brand/">Brand &amp; Guides</a>
+      <a href="https://github.com/EnhancedHeuristics/.github/blob/main/docs/BRANDING_GUIDE.md">Branding Guide</a>
+      <a href="https://github.com/EnhancedHeuristics/.github/blob/main/docs/DEVELOPMENT_GUIDE.md">Development Guide</a>
+      <a href="https://github.com/EnhancedHeuristics/.github/blob/main/docs/DEPLOYMENT_GUIDE.md">Deployment Guide</a>
       <a href="https://eyeeh.ca/">EyeEh</a>
+      <a href="https://deep.eyeeh.ca/">EyeEh-deep</a>
+      <a href="https://govdata.eyeeh.ca/">EyeEh-GovData</a>
       <a href="/.well-known/security.txt">security.txt</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
       <a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a>
     </div>
     <p>Independent Canadian software and public-interest observability organization founded by Andrew D. Paolucci. Not affiliated with any government body or monitored vendor. &copy; 2026 Andrew D. Paolucci / EnhancedHeuristics.ca.</p>

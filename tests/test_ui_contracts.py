@@ -446,25 +446,37 @@ class BrowserViewportRegressionTest(unittest.TestCase):
             chrome,
             "--headless=new",
             "--disable-gpu",
+            "--disable-extensions",
+            "--disable-background-networking",
+            "--disable-sync",
+            "--disable-default-apps",
+            "--mute-audio",
             "--no-first-run",
             "--no-default-browser-check",
             f"--remote-debugging-port={dbg_port}",
             f"--user-data-dir={tmp_profile}",
         ]
+        chrome_env = os.environ.copy()
         if os.name != "nt":
             chrome_args.extend(["--no-sandbox", "--disable-dev-shm-usage"])
+            chrome_env["DBUS_SESSION_BUS_ADDRESS"] = "/dev/null"
         chrome_args.append("about:blank")
 
+        stderr_path = Path(tmp_profile) / "chrome_stderr.log"
+        stderr_fh = stderr_path.open("wb")
         proc = subprocess.Popen(
             chrome_args,
+            env=chrome_env,
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stderr=stderr_fh,
         )
 
         cdp: _MinimalCdpClient | None = None
         try:
             ws_url = None
-            for _ in range(50):
+            for _ in range(200):
+                if proc.poll() is not None:
+                    break
                 try:
                     with urllib.request.urlopen(f"http://127.0.0.1:{dbg_port}/json/list", timeout=1) as resp:
                         pages = [x for x in json.loads(resp.read().decode()) if x.get("type") == "page"]
@@ -473,7 +485,12 @@ class BrowserViewportRegressionTest(unittest.TestCase):
                             break
                 except Exception:
                     time.sleep(0.1)
-            self.assertIsNotNone(ws_url, "Failed to attach to headless Chrome CDP")
+            if ws_url is None:
+                stderr_fh.flush()
+                stderr_tail = stderr_path.read_text(encoding="utf-8", errors="replace")[-1000:]
+                self.fail(
+                    f"Failed to attach to headless Chrome CDP (returncode={proc.poll()}): {stderr_tail}"
+                )
             assert ws_url is not None
             cdp = _MinimalCdpClient(ws_url)
             cdp.call("Page.enable")
@@ -527,6 +544,33 @@ class BrowserViewportRegressionTest(unittest.TestCase):
                         320,
                         f"{route}: .menu-button overflows 320px viewport right edge ({metrics})",
                     )
+
+            cdp.call(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+            )
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{port}/"})
+            for _ in range(100):
+                if cdp.eval("document.readyState") == "complete":
+                    break
+                time.sleep(0.05)
+            desktop = cdp.eval(
+                """
+                (() => {
+                  const btn = document.querySelector('.menu-button');
+                  const menu = document.querySelector('#site-menu');
+                  return {
+                    btnDisplay: btn ? getComputedStyle(btn).display : null,
+                    menuDisplay: menu ? getComputedStyle(menu).display : null,
+                    menuFlexDir: menu ? getComputedStyle(menu).flexDirection : null,
+                  };
+                })()
+                """
+            )
+            assert isinstance(desktop, dict)
+            self.assertEqual(desktop["btnDisplay"], "none", f"1440px desktop .menu-button must be hidden: {desktop}")
+            self.assertEqual(desktop["menuDisplay"], "flex", f"1440px desktop #site-menu must be flex: {desktop}")
+            self.assertEqual(desktop["menuFlexDir"], "row", f"1440px desktop #site-menu must be row: {desktop}")
         finally:
             if cdp is not None:
                 cdp.close()
@@ -535,6 +579,7 @@ class BrowserViewportRegressionTest(unittest.TestCase):
                 proc.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 proc.kill()
+            stderr_fh.close()
             server.shutdown()
             server.server_close()
             shutil.rmtree(tmp_profile, ignore_errors=True)

@@ -17,7 +17,7 @@
 
 | ID | Sev | Citation | Finding Summary | Status | Resolution / Rationale |
 | :--- | :---: | :--- | :--- | :---: | :--- |
-| `CARBON-EHCA-01` | P1 | `.github/workflows/deploy.yml:44-53` | Dynamic `npx --yes wrangler@4.173.1` ran inside the step holding `CLOUDFLARE_API_TOKEN` without `--ignore-scripts`. | **FIXED** | Isolated `wrangler@4.173.1` installation into `${RUNNER_TEMP}/wrangler-bin` with `NPM_CONFIG_IGNORE_SCRIPTS: "true"` and zero Cloudflare secrets in `env:`, then invoked `"${RUNNER_TEMP}/wrangler-bin/node_modules/.bin/wrangler"` in the deploy step. |
+| `CARBON-EHCA-01` | P1 | `.github/workflows/deploy.yml:44-53` | Dynamic `npx --yes wrangler@4.173.1` ran inside the step holding `CLOUDFLARE_API_TOKEN` without `--ignore-scripts` or a lockfile. | **FIXED** | Committed minimal `private: true` `package.json` + `package-lock.json` pinning `wrangler: "4.173.1"`, added `actions/setup-node` (SHA-pinned), ran `npm ci --ignore-scripts --no-audit --no-fund` in a zero-secret step (`NPM_CONFIG_IGNORE_SCRIPTS: "true"`), and invoked `./node_modules/.bin/wrangler` in the deploy step (`deploy.yml` allowlist staging keeps `package*.json` out of Pages). |
 | `CARBON-EHCA-02` | P1 | `SECURITY.md` (repo root) | Missing repository-root `SECURITY.md` (`.well-known/security.txt` only). | **FIXED** | Added root `SECURITY.md` matching `.github/SECURITY.md` (`security@enhancedheuristics.ca` + GitHub PVR + RFC 9116 discovery) and enforced in `scripts/verify-site.py`. |
 | `CARBON-EHCA-03` | P2 | `.gitignore:1-3`, `.github/workflows/ci.yml:26-30` | Incomplete `.gitignore` (missing `.env*`, keys, `node_modules/`) and `ci.yml` missing `python3 -O -m unittest`. | **FIXED / DEFERRED (ruff)** | Expanded `.gitignore` (`.env*`, `.dev.vars*`, `*.pem`, `*.key`, `node_modules/`, `.DS_Store`, `Thumbs.db`) and added `python3 -O -m unittest discover -s tests -v` to `.github/workflows/ci.yml`. `ruff check` is deferred until added to the org's `static-site-ci` baseline. |
 | `CARBON-EHCA-04` | P3 | `brand/index.html:134`, `llms.txt:13`, `llms-full.txt:25` | Residual `(renamed from Eh-Intel)` notes on public surfaces. | **FIXED** | Removed `(renamed from Eh-Intel)` parentheticals from `brand/index.html`, `llms.txt`, and `llms-full.txt`. |
@@ -67,7 +67,7 @@ Ran 10 tests in 1.407s — OK (exit 0)
 ```
 
 - **Line-Ending & Encoding Check:** `0` UTF-8 BOMs, `0` CRLF files, `0` protected-title violations, `0` unauthorized `TitanHold` hits.
-- **Static Deploy Isolation:** `deploy.yml` stages strictly allowlisted web files (`index.html`, `404.html`, `brand/index.html`, `_headers`, `robots.txt`, `sitemap.xml`, `llms*.txt`, `site.webmanifest`, `.well-known/`, `assets/`) and isolates `wrangler@4.173.1` installation with `NPM_CONFIG_IGNORE_SCRIPTS: "true"`.
+- **Static Deploy Isolation:** `deploy.yml` stages strictly allowlisted web files (`index.html`, `404.html`, `brand/index.html`, `_headers`, `robots.txt`, `sitemap.xml`, `llms*.txt`, `site.webmanifest`, `.well-known/`, `assets/`) and installs `wrangler` from `package-lock.json` via `npm ci --ignore-scripts --no-audit --no-fund` in a zero-secret step.
 
 ---
 

@@ -26,6 +26,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: "npm"
+
       - name: Verify Static Site
         run: python3 scripts/verify-site.py
 
@@ -41,16 +47,11 @@ jobs:
           cp -a .well-known/security.txt .well-known/mta-sts.txt "${STAGE}/.well-known/"
           cp -a assets/css assets/img assets/fonts "${STAGE}/assets/"
 
-      - name: Install Wrangler (Isolated, Zero Secrets)
+      - name: Install Wrangler (Lockfile, Zero Secrets)
         env:
           NPM_CONFIG_IGNORE_SCRIPTS: "true"
         shell: bash
-        run: |
-          set -euo pipefail
-          WBIN="${RUNNER_TEMP}/wrangler-bin"
-          rm -rf "${WBIN}"
-          mkdir -p "${WBIN}"
-          npm install --prefix "${WBIN}" --no-save --ignore-scripts --no-audit --no-fund wrangler@4.173.1
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Deploy Pages (enhancedheuristics)
         env:
@@ -61,7 +62,7 @@ jobs:
             echo "::notice::Skipping Pages deploy (CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret not set)."
             exit 0
           fi
-          "${RUNNER_TEMP}/wrangler-bin/node_modules/.bin/wrangler" pages deploy "${RUNNER_TEMP}/eh-pages-dist" \
+          ./node_modules/.bin/wrangler pages deploy "${RUNNER_TEMP}/eh-pages-dist" \
             --project-name=enhancedheuristics \
             --branch=main \
             --commit-hash="${GITHUB_SHA}" \

@@ -43,6 +43,10 @@ REQUIRED_FILES = [
     "llms.txt",
     "llms-full.txt",
     "LICENSE",
+    "NOTICE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    ".gitattributes",
     ".well-known/security.txt",
     ".well-known/mta-sts.txt",
 ]
@@ -53,6 +57,7 @@ PAOLUCCI_NEAR_ENG_RE = re.compile(
     r"(?:paolucci.{0,180}\bengineers?\b|\bengineers?\b.{0,180}paolucci)",
     re.IGNORECASE | re.DOTALL,
 )
+TITANHOLD_RE = re.compile(r"titanhold", re.IGNORECASE)
 EXPIRES_RE = re.compile(r"^Expires:\s*(.+)$", re.MULTILINE)
 
 
@@ -152,8 +157,15 @@ def verify(root: Path = ROOT) -> list[str]:
             if b"\r\n" in raw:
                 errors.append(f"{path.relative_to(root)}: CRLF detected")
             txt = raw.decode("utf-8")
-            if PAOLUCCI_NEAR_ENG_RE.search(txt):
-                errors.append(f"{path.relative_to(root)}: protected title restriction violated")
+            rel = path.relative_to(root).as_posix()
+            if PAOLUCCI_NEAR_ENG_RE.search(txt) and rel != "scripts/verify-site.py":
+                errors.append(f"{rel}: protected title restriction violated")
+            if TITANHOLD_RE.search(txt) and rel not in {"scripts/verify-site.py", "docs/MULTI_FRONTIER_AUDIT_2027-01-01.md"}:
+                errors.append(f"{rel}: cross-org TitanHold reference forbidden")
+
+    lic_path = root / "LICENSE"
+    if lic_path.is_file() and len(lic_path.read_text(encoding="utf-8").splitlines()) < 100:
+        errors.append("LICENSE appears truncated (expected full Apache-2.0 text)")
 
     css_path = root / "assets" / "css" / "style.css"
     expected_css_href = f"/assets/css/style.css?v={_asset_sha8(css_path)}" if css_path.is_file() else None
